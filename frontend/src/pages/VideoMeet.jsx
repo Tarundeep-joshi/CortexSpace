@@ -16,7 +16,7 @@ import styles from "../styles/VideoComponent.module.css";
 import IconButton from '@mui/material/IconButton';
 import Badge from '@mui/material/Badge';
 
-const server_url = "http://localhost:8008";
+const server_url = server;
 
 
 const connections = {};
