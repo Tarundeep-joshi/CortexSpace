@@ -1,0 +1,206 @@
+.meetVideoContainer {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    background: #111827;
+    overflow: hidden;
+}
+
+/* Local video - small preview */
+.meetUserVideo {
+    position: absolute;
+    z-index: 3;
+    left: 20px;
+    bottom: 90px;
+    width: 200px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* Controls */
+.buttonContainers {
+    position: absolute;
+    z-index: 5;
+    width: 100%;
+    bottom: 15px;
+    text-align: center;
+}
+
+.buttonContainers svg {
+    font-size: 2.5rem;
+}
+
+/* Remote participants */
+.conferenceView {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 12px;
+    padding: 15px 15px 85px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-items: center;
+}
+
+.conferenceView > div {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.conferenceView video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* One-to-one call */
+.conferenceView > div:only-child {
+    width: min(85vw, 1000px);
+    height: min(75vh, 650px);
+}
+
+
+.chatRoom {
+    position: absolute;
+    z-index: 10;
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: 360px;
+    max-width: calc(100% - 20px);
+    background: #ffffff;
+    border-radius: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.chatContainer {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Header */
+.chatHeader {
+    padding: 18px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.chatHeader h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #111827;
+}
+
+.chatHeader span {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Messages */
+.chattingDisplay {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.messageWrapper {
+    display: flex;
+    width: 100%;
+}
+
+.myMessage {
+    justify-content: flex-end;
+}
+
+.otherMessage {
+    justify-content: flex-start;
+}
+
+.message {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    word-break: break-word;
+}
+
+.myMessage .message {
+    background: #2563eb;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.otherMessage .message {
+    background: #f1f5f9;
+    color: #111827;
+    border-bottom-left-radius: 4px;
+}
+
+.messageSender {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    opacity: 0.85;
+}
+
+.message p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Empty chat */
+.emptyChat {
+    margin: auto;
+    text-align: center;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+.emptyChat p {
+    font-size: 13px;
+}
+
+/* Input area */
+.chattingArea {
+    padding: 14px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: white;
+}
+
+.chattingArea > div {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Scrollbar */
+.chattingDisplay::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chattingDisplay::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}

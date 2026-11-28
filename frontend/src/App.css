@@ -1,0 +1,128 @@
+ .landingPageContainer {
+    width: 100vw;
+    height: 100vh;
+    background: url("./assets/background.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+ }
+
+ .landingPageContainer nav {
+    padding-inline: 1.2rem;
+    padding-block: 1.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.landingPageContainer nav h2 {
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.landingPageContainer nav .navlist {
+    display: flex;
+    gap: 1.6rem;
+    cursor: pointer;
+
+}
+
+.landingMainContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 3rem;
+    height: 80vh;
+}
+
+.landingMainContainer > div:nth-child(1) {
+  width: 55%;
+} 
+
+.landingMainContainer > div:nth-child(1) > div[role="button"] {
+    margin-top: 2rem;
+    background: #D97500;
+    width: fit-content;
+    padding: 1rem;  
+    border-radius: 20px;
+    margin-top: 1.4rem;
+}
+
+.landingMainContainer > div:nth-child(1) > div[role="button"] a {
+    text-decoration: none;
+    color: white;
+     font-size: 1.4rem;
+}
+
+.landingMainContainer > div:nth-child(1) h1 {
+    font-size: 3.2rem;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.landingMainContainer > div:nth-child(1) p {
+    font-size: 1.25rem;
+    margin-top: 0.5rem;
+    margin-left: 10px;
+}
+
+.landingMainContainer > div:nth-child(2) {
+    width: 45%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.landingMainContainer > div:nth-child(2) img {
+    height: 70vh;
+    width: auto;
+      mix-blend-mode: screen;
+}
+
+.navBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 20px;
+    text-align: center;
+}
+
+.navBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 20px;
+    height: 70px;
+}
+
+.meetContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 3rem;
+    height: 80vh;
+}
+
+.leftPanel {
+    width: 50%;
+    display: flex;
+    align-items: center;
+}
+
+.leftPanel h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.rightPanel {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rightPanel > img {
+    width: 35vw;
+    height: auto;
+    border-radius: 20px;
+}
