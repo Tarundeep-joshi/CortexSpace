@@ -130,11 +130,11 @@ const addToHistory = async (req, res) => {
             });
         }
 
-       const newMeeting = new Meeting({
-    user_id: user.username,
-    meetingCode: meetingCode,
-    date: new Date()
-});
+        const newMeeting = new Meeting({
+            user_id: user.username,
+            meetingCode: meeting_code,
+            date: new Date()
+        });
 
         await newMeeting.save();
 
