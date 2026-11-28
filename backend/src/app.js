@@ -26,6 +26,9 @@ app.get("/home", (req, res) => {
     return res.json({"hello" : "World"})
 });
 
+app.get("/", (req, res) => {
+    res.send("CortexSpace Backend is running");
+});
 
 const start = async () => {
     const connectionDB = await mongoose.connect("mongodb+srv://tarundeepj_db_user:cortex369@cluster0.dzpinzr.mongodb.net/");
