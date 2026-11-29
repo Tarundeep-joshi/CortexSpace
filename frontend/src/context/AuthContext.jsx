@@ -37,7 +37,7 @@ export const AuthProvider = ({ children }) => {
 
 
     // LOGIN
-   const handleLogin = async (username, password) => {
+  const handleLogin = async (username, password) => {
     try {
         let request = await client.post("/login", {
             username: username,
