@@ -39,16 +39,18 @@ export const AuthProvider = ({ children }) => {
     // LOGIN
   const handleLogin = async (username, password) => {
     try {
-        let request = await client.post("/login", {
-            username: username,
-            password: password
+        const request = await client.post("/login", {
+            username,
+            password
         });
 
-        if (request.status === httpStatus.OK) {
+        if (request.status === 200) {
             localStorage.setItem("token", request.data.token);
+            setUserData({
+                token: request.data.token
+            });
             return request.data;
         }
-
     } catch (err) {
         throw err;
     }
