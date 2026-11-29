@@ -37,22 +37,22 @@ export const AuthProvider = ({ children }) => {
 
 
     // LOGIN
-    const handleLogin = async (username, password) => {
+   const handleLogin = async (username, password) => {
+    try {
+        let request = await client.post("/login", {
+            username: username,
+            password: password
+        });
 
-        try {
-            let request = await client.post("/login", {
-                username: username,
-                password: password
-            });
-
-            if (request.status === httpStatus.OK) {
-                return request.data;
-            }
-
-        } catch (err) {
-            throw err;
+        if (request.status === httpStatus.OK) {
+            localStorage.setItem("token", request.data.token);
+            return request.data;
         }
-    };
+
+    } catch (err) {
+        throw err;
+    }
+};
 
    const getHistoryOfUser = async () => {
     try {
