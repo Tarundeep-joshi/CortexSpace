@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import withAuth from '../utils/withAuth';
 import { useNavigate } from 'react-router-dom';
 import "../App.css";
-
+import { AuthContext } from '../context/AuthContext';
 import { Button, IconButton, TextField } from '@mui/material';
 import RestoreIcon from '@mui/icons-material/Restore';
 function HomeComponent() {
 
+
     let navigate = useNavigate();
+    const { handleLogout } = useContext(AuthContext);
     const [meetingCode, setMeetingCode] = useState("");
 
  let handleJoinVideoCall = async () => {
@@ -34,11 +36,11 @@ function HomeComponent() {
                 <p>History</p>
 
                 <Button onClick={() => {
-                    localStorage.removeItem("token");
-                    navigate("/auth");
-                }}>
-                    Logout
-                </Button>
+                 handleLogout();
+                  navigate("/");
+                  }}>
+    Logout
+</Button>
             </div>
         </div>
 

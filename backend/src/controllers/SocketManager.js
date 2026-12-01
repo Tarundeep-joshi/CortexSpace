@@ -7,14 +7,16 @@ let timeOnLine = {};
 
 const connectToServer = (server) => {
 
-    const io = new Server(server, {
-        cors: {
-            origin: "*",
-            methods: ["Get", "Post"],
-            allowedHeaders: ["*"],
-            credentials: true 
-        }
-    });
+   const io = new Server(server, {
+    cors: {
+        origin: [
+            "http://localhost:3000",
+            "https://cortexspace-frontend.onrender.com"
+        ],
+        methods: ["GET", "POST"],
+        credentials: true
+    }
+});
 
     io.on("connection", (socket) => {
 

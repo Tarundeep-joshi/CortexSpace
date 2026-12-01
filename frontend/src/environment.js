@@ -1,7 +1,7 @@
 const IS_PROD = true;
 
 const server = IS_PROD
-    ? "https://cortexspacebackend.onrender.com"
+    ? "https://cortexspace-backend.onrender.com"
     : "http://localhost:8008";
 
 export default server;  

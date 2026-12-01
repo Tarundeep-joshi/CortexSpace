@@ -1,33 +1,52 @@
 import { Link, useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 import cortexImg from "../assets/cortex_img.png";
 import "../App.css";
+
 export default function LandingPage() {
 
     const router = useNavigate();
+
+    const { userData, handleLogout } = useContext(AuthContext);
+
+    const isLoggedIn = Boolean(userData?.token);
 
     return (
         <div className="landingPageContainer">
 
             <nav>
-                <div className="navHeader">
-                    <h2>Video Call</h2>
-                </div>
-
                 <div className="navlist">
 
-                    <p onClick={() => {
-                      router("/sa6da")
-                    }}>Join as Guest</p>
+                    <p onClick={() => router("/sa6da")}>
+                        Join as Guest
+                    </p>
 
-                    <p onClick = {() => {
-                        router("/auth")
-                    }}>Register</p>
+                    {isLoggedIn ? (
+                        <>
+                            <p onClick={() => router("/home")}>
+                                Home
+                            </p>
 
-                    <div onClick={() => {
-                        router("/auth")
-                    }} role="button">
-                        <p>Login</p>
-                    </div>
+                            <p onClick={() => {
+                                handleLogout();
+                                router("/");
+                            }}>
+                                Logout
+                            </p>
+                        </>
+                    ) : (
+                        <>
+                            <p onClick={() => router("/auth")}>
+                                Register
+                            </p>
+
+                            <div onClick={() => router("/auth")} role="button">
+                                <p>Login</p>
+                            </div>
+                        </>
+                    )}
+
                 </div>
             </nav>
 
@@ -46,10 +65,13 @@ export default function LandingPage() {
                         Cover a distance by CortexSpace Video Call
                     </p>
 
-                    {/* Get Started - separate div */}
+                    {/* Get Started */}
                     <div role="button">
-                        <Link to="/auth">Get Started</Link>
+                        <Link to={isLoggedIn ? "/home" : "/auth"}>
+                            Get Started
+                        </Link>
                     </div>
+
                 </div>
 
                 {/* RIGHT SIDE */}

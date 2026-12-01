@@ -1,7 +1,7 @@
 import CssBaseline from '@mui/material/CssBaseline';
 import Stack from '@mui/material/Stack';
 import React from 'react';
-
+import { useNavigate } from "react-router-dom";
 import SignInCard from './components/SignInCard';
 import Content from './components/Content';
 
@@ -27,18 +27,17 @@ let handleAuth = async () => {
   try {
 
     // SIGN IN
-    if (formState === 0) {
+   if (formState === 0) {
 
-      let result = await handleLogin(username, password);
+    await handleLogin(username, password);
 
-      console.log(result);
+    setMessage("Login successful");
+    setOpen(true);
 
-      // Save token
-      localStorage.setItem("token", result.token);
-
-      setMessage("Login successful");
-      setOpen(true);
-    }
+    setTimeout(() => {
+        navigate("/home");
+    }, 800);
+}
 
     // SIGN UP
     if (formState === 1) {
@@ -69,7 +68,7 @@ let handleAuth = async () => {
   }
 };
 
-
+const navigate = useNavigate();
 
   return (
     <>

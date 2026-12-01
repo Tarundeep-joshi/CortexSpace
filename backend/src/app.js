@@ -16,7 +16,14 @@ const io = connectToServer(server);
 
 
 app.set("port", process.env.PORT || 8008);
-app.use(cors());
+app.use(cors({
+    origin: [
+        "http://localhost:3000",
+        "https://cortexspace-frontend.onrender.com"
+    ],
+    credentials: true
+}));
+
 app.use(express.json({limit: "40kb"}));
 app.use(express.urlencoded({limit: "40kb", extended: true}));
 
