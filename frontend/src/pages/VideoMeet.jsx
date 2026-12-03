@@ -277,6 +277,30 @@ const openChat = () => {
             socketRef.current = io.connect(server_url, {secure: false});
 
             socketRef.current.on('signal', gotMessageFromServer);
+
+            // Handle when another participant leaves the meeting
+socketRef.current.on("user-left", (id) => {
+
+    console.log("User left:", id);
+
+    // Close the departed user's peer connection
+    if (connections[id]) {
+        connections[id].close();
+        delete connections[id];
+    }
+
+    // Remove departed user's video
+    setVideos((prevVideos) => {
+        const updatedVideos = prevVideos.filter(
+            (video) => video.socketId !== id
+        );
+
+        videoRef.current = updatedVideos;
+
+        return updatedVideos;
+    });
+
+});
  
             socketRef.current.on("connect", () => {
 
@@ -492,6 +516,39 @@ useEffect(() => {
     return remoteVideoRefs.current[socketId];
 };
 
+const endCall = () => {
+    // Stop camera, microphone and screen sharing
+    if (window.localStream) {
+        window.localStream.getTracks().forEach(track => track.stop());
+        window.localStream = null;
+    }
+
+    // Close peer connections
+    for (let id in connections) {
+        connections[id].close();
+        delete connections[id];
+    }
+
+    // Disconnect socket
+    if (socketRef.current) {
+        socketRef.current.disconnect();
+        socketRef.current = null;
+    }
+
+    // Clear local video
+    if (localVideoRef.current) {
+        localVideoRef.current.srcObject = null;
+    }
+
+    setVideos([]);
+    setMessages([]);
+    setScreen(false);
+    setVideo(false);
+    setAudio(false);
+
+    window.location.href = "/";
+};
+
 return (
     <>
        {askForUsername === true ? (
@@ -598,8 +655,11 @@ return (
                     {(video === true) ? <VideocamIcon /> : <VideocamOffIcon/> }
                 </IconButton>
 
-                <IconButton style={{ color: "red"}}>
-                  <CallEndIcon/>
+                <IconButton
+                onClick={endCall}
+                style={{ color: "red" }}
+                 >
+                <CallEndIcon />
                 </IconButton>
 
                 <IconButton onClick={handleAudio} style={{ color: "white"}}>
